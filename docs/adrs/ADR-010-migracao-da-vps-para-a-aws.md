@@ -20,7 +20,7 @@ Desde 2019 a produção rodava numa única VPS, com nginx, PHP-FPM, PostgreSQL e
 
 ## Decisão
 
-A produção passou a rodar na AWS, com RDS, ElastiCache, aplicação e worker, e a VPS seria desligada no dia 30 de junho de 2021 (`[2021-06-07 09:35]`).
+A produção passou a rodar na AWS, com RDS, ElastiCache, aplicação e worker, e a VPS seria desligada no dia 30 (`[2021-06-07 09:35]`).
 
 O que mudou no repositório em torno da migração:
 
@@ -41,12 +41,13 @@ No código atual, o `.env.example` continua com `LOG_CHANNEL=stderr`, a rota `/h
 
 ### Negativas
 
-**Needs Input:** as fontes não registram custo, problema ou concessão atribuídos à migração. Quem poderia responder: Rafael Lima, ou Thiago Fonseca, que assumiu a infraestrutura no dia do anúncio.
+**Needs Input:** as fontes não registram custo, problema ou concessão atribuídos à migração. Em 2022, a ata da reunião de multi-tenancy menciona que "o limite de conexões do RDS já é uma preocupação hoje" (`contexto/atas/2022-05-20-reuniao-tenancy.md`, l.33), sem ligar esse ponto à decisão de migrar. Quem poderia responder: Rafael Lima, ou Thiago Fonseca, que assumiu a infraestrutura no dia do anúncio.
 
 ## Evidências
 
 - `contexto/slack/arquitetura.md` `[2021-06-07 09:30]` e `[2021-06-07 09:35]`: chegada de Thiago Fonseca para cuidar de infra e anúncio do fim da migração.
 - `docs/postmortems/2022-04-12-deploy-travado.md`, l.25-32: infraestrutura de produção em abril de 2022.
+- `contexto/atas/2022-05-20-reuniao-tenancy.md`, l.33: limite de conexões do RDS como preocupação em 2022.
 - `contexto/LEIA-ME.md`: o material está incompleto e há decisões que aparecem só depois de tomadas.
 - `69b2887` (2021-05-11, Rafael Lima): "configuração para rodar atrás do load balancer".
 - `cad4e26` (2021-06-08, Thiago Fonseca): "remove script de deploy da vps".

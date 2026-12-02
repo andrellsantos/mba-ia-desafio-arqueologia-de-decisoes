@@ -41,7 +41,6 @@ A fila em Redis, a fila `notificacoes` e o lock por agendamento continuam no có
 
 ### Negativas
 
-- A operação ganhou dois componentes: o Redis e o worker, mantido de pé pelo supervisor (`[2020-02-17 09:40]`; `scripts/supervisor/horalis-worker.conf`).
 - Os tempos do job e do worker precisaram ser ajustados depois. Em 2024-03-12, com o Twilio estourando timeout, o job tinha timeout de 120 segundos e o worker o padrão de 60: o worker matava o job, ele voltava para a fila e às vezes o SMS já tinha saído, o que gerou jobs presos e lembretes repetidos. O ajuste veio em `83763e2` (`contexto/slack/arquitetura.md`, `[2024-03-12 09:50]` a `[2024-03-12 09:58]`).
 
 ## Evidências

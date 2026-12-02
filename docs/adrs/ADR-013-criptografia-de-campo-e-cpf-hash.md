@@ -11,7 +11,7 @@ Desde 2019 cada clínica tinha o seu schema no PostgreSQL (ADR-003). Depois do d
 
 1. CPF e conteúdo das notas clínicas gravados já criptografados pela aplicação, campo a campo, de modo que "quem olhar diretamente a tabela vê apenas um texto embaralhado" (l.16-17).
 2. A criptografia de disco do banco na AWS "deve continuar", mas não basta: protege contra alguém levar o disco ou um backup, e não contra acesso pela aplicação nem contra consultas (l.19-20).
-3. A busca por CPF precisa continuar funcionando. Como o CPF criptografado não pode ser pesquisado diretamente, a DPO sugere guardar ao lado dele um hash com chave secreta, que dá sempre o mesmo resultado para o mesmo CPF; a chave fica separada do banco (l.22-23).
+3. A busca por CPF precisa continuar funcionando. Como o CPF criptografado não pode ser pesquisado diretamente, a DPO sugere guardar ao lado dele um hash com chave secreta, que dá sempre o mesmo resultado para o mesmo CPF; a chave desse cálculo "deve ficar separada do banco" (l.22-23).
 4. Unificar só depois que a criptografia estiver em produção e os dados existentes convertidos; a DPO desaconselha fazer as duas coisas ao mesmo tempo e também "criptografar depois" (l.25-26).
 
 O e-mail recomenda ainda atualizar o relatório de impacto (RIPD) de 2021, manter testes automatizados de isolamento entre clínicas e restringir o acesso direto ao banco de produção (l.28-32).
@@ -24,7 +24,7 @@ O e-mail recomenda ainda atualizar o relatório de impacto (RIPD) de 2021, mante
 
 ## Decisão
 
-Em 2022-05-04, Rafael Lima respondeu à DPO: "Vamos fazer a criptografia de CPF e notas clínicas antes de qualquer unificação, com o hash para a busca por CPF do jeito que você descreveu" (e-mail, l.52). No mesmo dia encaminhou a resposta à equipe, resumindo: "CPF e notas clínicas criptografados campo a campo + hash do CPF para busca, e só depois disso a gente mexe na estrutura do banco" (l.65).
+Em 2022-05-04, Rafael Lima respondeu à DPO: "Vamos fazer a criptografia de CPF e notas clínicas antes de qualquer unificação, com o hash para a busca por CPF do jeito que você descreveu" (e-mail, l.52). No mesmo dia encaminhou a resposta à equipe, resumindo: "CPF e notas clínicas criptografados campo a campo + hash do CPF para busca, e só depois disso a gente mexe na estrutura do banco" (l.65). A data desta ADR é a da orientação da DPO (2022-05-03), que deu origem à decisão; a resposta que a confirma é do dia seguinte.
 
 A reunião de 2022-05-20 registrou a forma como condição para a unificação: `cpf` e `notas_clinicas` com o cast `encrypted` do Laravel, coluna `cpf_hash` (HMAC-SHA256 com chave própria) para a busca e dados existentes convertidos em todos os schemas (`contexto/atas/2022-05-20-reuniao-tenancy.md`, l.64-70).
 

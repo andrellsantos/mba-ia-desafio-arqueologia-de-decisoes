@@ -20,6 +20,8 @@ A data desta ADR é 2019-04-01, a dos commits `c5c258b` (projeto inicial em Lara
 
 Um único projeto Laravel serve o painel da clínica, com cada tela como uma view Blade e sem build de JavaScript. O commit `c5c258b` cria o projeto (`composer.json` com Laravel 5.8, `routes/web.php`) e o `92b00f0`, no mesmo dia, apaga o front-end que vinha no skeleton: `package.json`, `webpack.mix.js`, os arquivos de `resources/js` e o componente Vue de exemplo. O documento de arquitetura de julho de 2019 descreve o resultado: "um monólito Laravel (5.8) com as telas renderizadas no servidor em Blade. Não existe front-end separado nem build de JavaScript" (`docs/ARQUITETURA.md`, l.11).
 
+Em 2021, quando o app do paciente entrou no escopo, Beatriz Nogueira lembrou que "hoje tudo é Blade", e a API foi criada dentro do mesmo monólito, em `routes/api.php` (ADR-008; `contexto/slack/arquitetura.md`, `[2021-02-17 10:02]` e `[2021-02-17 10:03]`).
+
 ## Consequências
 
 ### Positivas
@@ -30,7 +32,6 @@ Um único projeto Laravel serve o painel da clínica, com cada tela como uma vie
 ### Negativas
 
 - A ata registra a ressalva do CTO de que a escolha poderia ser revista "se houver app ou front mais rico, mas não agora" (l.43).
-- Quando o app do paciente entrou no escopo, em 2021, não havia API: "hoje tudo é Blade". A API foi criada dentro do mesmo monólito, em `routes/api.php` (`contexto/slack/arquitetura.md`, `[2021-02-17 10:02]` e `[2021-02-17 10:03]`).
 
 ## Evidências
 

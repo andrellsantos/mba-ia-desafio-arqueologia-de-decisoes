@@ -8,7 +8,7 @@
 
 ## Contexto
 
-O lembrete nasceu por e-mail em 2019 (ADR-004; `2187466`). Em 2020, o SMS passou a ser o canal configurado (ADR-006), e o envio do e-mail virou a classe `app/Lembretes/Canais/EmailCanal.php`, uma das implementações da interface `CanalLembrete` (ADR-007; `850b301`). Em 2023-09-12, o commit da cadeia de canais (ADR-015; `16d93d2`) trocou o canal único `LEMBRETES_CANAL` pela lista `['whatsapp', 'sms']` de `config/lembretes.php`, e a nova `app/Lembretes/FabricaDeCanais.php` só reconhece `whatsapp` e `sms`. Na árvore desse commit, o nome `EmailCanal` só aparece no próprio arquivo da classe.
+O lembrete nasceu por e-mail em 2019 (ADR-004; `2187466`). Em 2020, o SMS passou a ser o canal configurado (ADR-006), e o envio do e-mail virou a classe `app/Lembretes/Canais/EmailCanal.php`, uma das implementações da interface `CanalLembrete` (ADR-007; `850b301`). Em 2023-09-12, o commit da cadeia de canais (ADR-015; `16d93d2`) trocou o canal único `LEMBRETES_CANAL` pela lista `['whatsapp', 'sms']` de `config/lembretes.php`, e a nova `app/Lembretes/FabricaDeCanais.php` só reconhece `whatsapp` e `sms`. O mesmo commit acrescentou a `EmailCanal` o método `aceita()` da interface, que aceita o paciente com e-mail. Na árvore desse commit, o nome `EmailCanal` só aparece no próprio arquivo da classe.
 
 Em 2023-12-05, `5b4aca3` apaga `app/Lembretes/Canais/EmailCanal.php`. Nenhuma conversa, ata ou e-mail do material recuperado trata dessa remoção. A nota que acompanha o material avisa que ele está incompleto, que há decisões que aparecem só depois de tomadas, sem a discussão que levou até elas, e que, para algumas coisas, ninguém lembra o motivo (`contexto/LEIA-ME.md`, l.13-14).
 

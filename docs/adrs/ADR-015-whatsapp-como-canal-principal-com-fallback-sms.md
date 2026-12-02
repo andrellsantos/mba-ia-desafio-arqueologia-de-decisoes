@@ -5,6 +5,7 @@
 - **Decisores:** Rafael Lima (CTO), que anunciou a decisão no canal #geral; a comparação com BSPs foi relatada por Juliana Prado ("olhamos dois BSPs"). Implementação de Marcos Teixeira e Beatriz Nogueira
 - **Relações:**
   - amends [ADR-006](ADR-006-lembretes-por-sms-via-twilio.md)
+  - amends [ADR-007](ADR-007-interface-canal-lembrete.md)
   - depends on [ADR-007](ADR-007-interface-canal-lembrete.md)
 
 ## Contexto
@@ -29,7 +30,7 @@ A implementação:
 
 - `174d1ba` (2023-09-05, Marcos Teixeira), "canal de whatsapp pela cloud api": cria `app/Lembretes/Canais/WhatsAppCloud.php`, que envia uma mensagem de template por HTTP para `graph.facebook.com` (timeout de 10 segundos), com o texto do lembrete como parâmetro do template, e acrescenta a seção `whatsapp` em `config/lembretes.php` (driver, versão da API, token, id do número e nome do template).
 - `e1dc55f` (2023-09-06, Beatriz Nogueira), "opt-in de whatsapp no cadastro do paciente": a migration `database/migrations/2023_09_06_104000_add_aceita_whatsapp_to_pacientes_table.php` cria a coluna `aceita_whatsapp` em `pacientes`, booleana, com valor padrão falso; o cadastro do paciente no painel (`app/Http/Controllers/PacienteController.php` e as views de pacientes) ganha uma caixa para marcar o aceite dos lembretes por WhatsApp.
-- `16d93d2` (2023-09-12, Marcos Teixeira), "whatsapp como canal principal com fallback para sms": a interface `app/Lembretes/CanalLembrete.php` ganha o método `aceita()`; o WhatsApp aceita o paciente com `aceita_whatsapp` marcado e telefone, e o SMS, o paciente com telefone. `app/Lembretes/CanalComFallback.php` percorre os canais em ordem, pula os que não aceitam o paciente, passa ao próximo quando um envio lança exceção (com um aviso no log) e lança `FalhaNoEnvioDoLembrete` (`app/Lembretes/FalhaNoEnvioDoLembrete.php`) se nenhum canal envia. `app/Lembretes/FabricaDeCanais.php` monta a cadeia a partir da lista `'canais' => ['whatsapp', 'sms']` de `config/lembretes.php`, que substitui o canal único `LEMBRETES_CANAL`; a fábrica só reconhece `whatsapp` e `sms`.
+- `16d93d2` (2023-09-12, Marcos Teixeira), "whatsapp como canal principal com fallback para sms": a interface `app/Lembretes/CanalLembrete.php` ganha o método `aceita()`; o WhatsApp aceita o paciente com `aceita_whatsapp` marcado e telefone, e o SMS, o paciente com telefone. `app/Lembretes/CanalComFallback.php` percorre os canais em ordem, pula os que não aceitam o paciente, passa ao próximo quando um envio lança exceção (com um aviso no log) e lança `FalhaNoEnvioDoLembrete` (`app/Lembretes/FalhaNoEnvioDoLembrete.php`) se nenhum canal envia. `app/Lembretes/FabricaDeCanais.php` monta a cadeia a partir da lista `'canais' => ['whatsapp', 'sms']` de `config/lembretes.php`, que substitui o canal único `LEMBRETES_CANAL` da ADR-007; a fábrica só reconhece `whatsapp` e `sms`.
 - `0e38e8f` (2023-09-19, Marcos Teixeira), "fallback dos canais de lembrete": testes `tests/Unit/CanalComFallbackTest.php` e `tests/Feature/Lembretes/EnviarLembreteTest.php`.
 
 A lista de canais em `config/lembretes.php` continua `['whatsapp', 'sms']` no código atual.

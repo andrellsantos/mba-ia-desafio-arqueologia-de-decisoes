@@ -5,6 +5,7 @@
 - **Decisores:** Rafael Lima (CTO), a partir do pedido da Helena Duarte (CEO) de deixar o sistema preparado para o WhatsApp
 - **Relações:**
   - relates to [ADR-006](ADR-006-lembretes-por-sms-via-twilio.md)
+  - amended by [ADR-015](ADR-015-whatsapp-como-canal-principal-com-fallback-sms.md)
 
 ## Contexto
 
@@ -27,6 +28,8 @@ A implementação:
 - `8aad430` (2020-03-12): o `app/Providers/AppServiceProvider.php` passa a escolher entre SMS e e-mail pelo valor de `LEMBRETES_CANAL` lido em `config/lembretes.php`.
 - `ecca671` (2020-03-16): `LEMBRETES_CANAL=sms` no `.env.example`.
 
+O canal único por variável de ambiente não está mais no código: em 2023-09-12, `16d93d2` trocou `LEMBRETES_CANAL` pela lista de canais `['whatsapp', 'sms']` de `config/lembretes.php`, percorrida em ordem por `app/Lembretes/CanalComFallback.php` ([ADR-015](ADR-015-whatsapp-como-canal-principal-com-fallback-sms.md)). A interface continua, e o job continua recebendo só um `CanalLembrete` (`app/Jobs/EnviarLembreteAgendamento.php`).
+
 ## Consequências
 
 ### Positivas
@@ -36,7 +39,6 @@ A implementação:
 ### Negativas
 
 - O canal ficou o mesmo para todas as clínicas: a escolha por clínica, perguntada pela Juliana, ficou "por enquanto" de fora (`[2020-03-10 10:25]` e `[2020-03-10 10:27]`).
-- O job grava `lembrete_enviado_em` depois de chamar o canal mesmo quando o canal não envia nada: o canal de e-mail retorna sem enviar se o paciente não tem e-mail (`850b301`), e o de SMS, se não tem telefone (`8aad430`). Com o SMS como canal único, paciente sem telefone ficava sem lembrete. Em 2023 a interface ganhou o método `aceita()`, usado pela cadeia de canais com fallback (`16d93d2`; `app/Lembretes/CanalLembrete.php`).
 
 ## Evidências
 
@@ -46,4 +48,4 @@ A implementação:
 - `8aad430` (2020-03-12, Marcos Teixeira): "canal de sms (twilio)".
 - `ecca671` (2020-03-16, Marcos Teixeira): "config dos lembretes no env".
 - `8e6ba6a` (2020-07-08, Marcos Teixeira): "canal log pros lembretes em dev".
-- `16d93d2` (2023-09-12): "whatsapp como canal principal com fallback para sms".
+- `16d93d2` (2023-09-12): "whatsapp como canal principal com fallback para sms"; troca o canal único pela cadeia de canais.

@@ -24,7 +24,7 @@ O documento de arquitetura de julho de 2019 listava em "Próximos passos" um "Ap
 A implementação, toda de Beatriz Nogueira em março de 2021:
 
 - `4381c6b` (2021-03-02): primeiro commit da API; instala o Sanctum (ADR-009) e troca o guard da rota de exemplo de `routes/api.php` para `auth:sanctum`.
-- `e75f608` (2021-03-04): grupo `v1` em `routes/api.php`, com a rota de login `POST /api/v1/auth/token` e os controllers no namespace `app/Http/Controllers/Api/V1`.
+- `e75f608` (2021-03-04): grupo `v1` em `routes/api.php`, com a rota de login `POST /api/v1/auth/token` e o `app/Http/Controllers/Api/V1/AuthController.php`; os outros controllers da v1 vêm nos commits seguintes.
 - `c1f87bc` (2021-03-09), `5d1b376` (2021-03-11) e `b267361` (2021-03-17): horários livres, agendamentos do paciente (listar e marcar) e cancelamento, as quatro funções do escopo de 2021-02-17.
 - `4f09b9c` (2021-03-23): testes dos endpoints da v1 (`tests/Feature/Api/AgendamentosTest.php`).
 
@@ -39,7 +39,6 @@ Beatriz registrou a v1 em produção em 2021-03-24 (`[2021-03-24 10:05]`). O có
 ### Negativas
 
 - A versão na URL foi escolhida sabendo que a versão no header "até seria" mais correta (`[2021-02-17 10:13]` e `[2021-02-17 10:15]`).
-- O compromisso registrado na proposta é não quebrar o contrato da v1: mudança grande vira `/api/v2`, e a v1 continua no ar até os pacientes atualizarem o app (`[2021-02-17 10:11]`).
 
 ## Evidências
 
