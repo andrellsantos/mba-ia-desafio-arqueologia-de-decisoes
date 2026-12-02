@@ -13,7 +13,12 @@ O código, a configuração, os testes e os rastros (`contexto/`, `docs/ARQUITET
 | Plugin `mba`: agente planejador | Transformou a análise em plano com fases, tarefas e critério de pronto verificável, incluindo o inventário das 16 ADRs (número, data, status, evidência mínima) e as relações entre elas. |
 | Plugin `mba`: agente implementador | Escreveu as ADRs, o índice, o HLD e os diagramas C4, uma tarefa por vez, e registrou a evidência de cada critério de pronto. |
 | Plugin `mba`: agente revisor | Conferiu cada tarefa contra o plano, o enunciado e as fontes. Reprovou ou aprovou com ressalvas várias vezes; vários dos erros listados abaixo vieram dessas revisões. |
-| Plugin `mba`: agente auditor | Conferência final da entrega contra todos os critérios do enunciado, como o avaliador faria. Prevista para depois deste README. |
+| Plugin `mba`: agente auditor | Conferência final da entrega contra todos os critérios do enunciado, como o avaliador faria. |
+
+As ferramentas abaixo não são IA: serviram para conferir, sem depender de modelo, o que os agentes produziram.
+
+| Ferramenta | Papel |
+| --- | --- |
 | PlantUML oficial (`plantuml.jar` 1.2026.10) num contêiner Docker `eclipse-temurin:21-jre` | Rodou o mesmo `-checkonly` do avaliador nos arquivos PlantUML de `docs/c4/`, já que não havia Java instalado na máquina. |
 | mermaid-cli em Docker (`minlag/mermaid-cli:11.4.2`) | Renderizou o diagrama Mermaid do índice das ADRs para confirmar que o bloco não tem erro de sintaxe. |
 | Script de verificação em shell, fora do repositório | Conferiu sem depender da IA: nomes e metadados das ADRs, seções obrigatórias, existência de cada hash (`git cat-file -e`), histórico de cada caminho citado, datas, simetria das relações, índice contra metadados e os três diagramas. |

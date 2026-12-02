@@ -46,7 +46,7 @@ Rel(api, autenticacao, "Exige o token Bearer e cria o token no login", "Chamada 
 Rel(autenticacao, redis, "Lê e grava a sessão do painel", "RESP/TCP 6379")
 Rel(painel, identificar_tenant, "Rotas protegidas pelo middleware tenant", "Pipeline de middleware")
 Rel(api, identificar_tenant, "Rotas protegidas pelo middleware tenant", "Pipeline de middleware")
-Rel(api, tenant_context, "AuthController põe no contexto a clínica do slug informado; os demais leem a clínica (fuso e id)", "Chamada PHP")
+Rel(api, tenant_context, "AuthController põe no contexto a clínica do slug informado; os demais leem só o fuso da clínica (o tenant_id vem do paciente)", "Chamada PHP")
 Rel(painel, tenant_context, "Lê a clínica (fuso e id)", "Chamada PHP")
 Rel(identificar_tenant, tenant_context, "Guarda a clínica do usuário autenticado", "Chamada PHP")
 Rel(tenant_scope, tenant_context, "Lê a clínica atual", "Chamada PHP")
