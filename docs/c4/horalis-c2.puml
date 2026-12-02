@@ -1,0 +1,47 @@
+@startuml horalis-c2
+!include <C4/C4_Container>
+
+title Horalis - Nível 2 (containers de produção na AWS)
+
+Person(equipe, "Equipe da clínica", "Usuários com papel admin, recepcao ou profissional; usam o mesmo painel web")
+Person(paciente, "Paciente", "Marca e cancela consultas pelo app e recebe lembretes no celular")
+
+System_Ext(app_paciente, "App do paciente", "Aplicativo mobile que consome a API REST /api/v1")
+System_Ext(whatsapp, "WhatsApp Cloud API (Meta)", "Canal principal de lembretes por mensagem de template")
+System_Ext(twilio, "Twilio", "Canal de SMS dos lembretes")
+System_Ext(sentry, "Sentry", "Rastreamento de erros e exceções da aplicação")
+
+System_Boundary(horalis, "Horalis") {
+  Container(balanceador, "Balanceador", "AWS", "Distribui as requisições entre as instâncias da aplicação")
+  Container(nginx, "nginx", "nginx 1.27", "Servidor web da configuração do repositório: serve public/ e repassa os scripts PHP ao PHP-FPM. As fontes não descrevem o servidor web da produção")
+  Container(app, "Aplicação PHP-FPM", "PHP 8.2, Laravel 10, Blade", "Painel web (sessão) e API REST /api/v1 (token Sanctum). Duas instâncias no registro de 2022; o número atual não está nas fontes")
+  Container(worker, "Worker", "PHP 8.2, Laravel 10 (queue:work)", "Executa os jobs de lembrete da fila notificacoes e envia pela cadeia WhatsApp, depois SMS")
+  Container(scheduler, "Scheduler", "PHP 8.2, Laravel 10 (schedule:work)", "Roda lembretes:enfileirar a cada 10 minutos. As fontes não registram onde ele roda em produção")
+  ContainerDb(postgres, "PostgreSQL", "RDS, PostgreSQL", "Banco único de todas as clínicas, filtrado por tenant_id; CPF e notas clínicas cifrados")
+  ContainerDb(redis, "Redis", "ElastiCache, Redis", "Fila de jobs, sessões do painel e cache")
+  ContainerDb(s3, "S3", "Bucket S3", "Anexos dos agendamentos, com bloqueio de acesso público e criptografia")
+}
+
+Rel(equipe, balanceador, "Usa o painel web", "HTTPS")
+Rel(equipe, s3, "Baixa o anexo pela URL pré-assinada (10 minutos)", "HTTPS")
+Rel(paciente, app_paciente, "Vê horários, marca e cancela consultas", "App mobile")
+Rel(app_paciente, balanceador, "Chama a API /api/v1 com token Sanctum", "HTTPS/JSON")
+Rel(balanceador, nginx, "Encaminha as requisições", "HTTP, porta 80")
+Rel(nginx, app, "Repassa os scripts PHP", "FastCGI, porta 9000")
+Rel(app, postgres, "Lê e grava os dados das clínicas", "SQL/TCP 5432")
+Rel(app, redis, "Guarda sessões do painel e cache", "RESP/TCP 6379")
+Rel(app, s3, "Grava os anexos e assina URLs de download", "S3 API/HTTPS")
+Rel(scheduler, postgres, "Seleciona os agendamentos das próximas 24 h", "SQL/TCP 5432")
+Rel(scheduler, redis, "Põe os jobs na fila notificacoes e marca o lembrete enfileirado no cache", "RESP/TCP 6379")
+Rel(worker, redis, "Consome a fila notificacoes", "RESP/TCP 6379")
+Rel(worker, postgres, "Carrega o agendamento, grava lembrete_enviado_em e failed_jobs", "SQL/TCP 5432")
+Rel(worker, whatsapp, "Envia o lembrete por mensagem de template", "HTTPS/REST (Graph API)")
+Rel(worker, twilio, "Envia o lembrete por SMS quando o WhatsApp falha ou o paciente não aceita WhatsApp", "HTTPS/REST")
+Rel(app, sentry, "Envia exceções", "HTTPS (SDK sentry-laravel)")
+Rel(worker, sentry, "Envia exceções", "HTTPS (SDK sentry-laravel)")
+Rel(scheduler, sentry, "Envia exceções", "HTTPS (SDK sentry-laravel)")
+Rel(whatsapp, paciente, "Entrega o lembrete no WhatsApp", "WhatsApp")
+Rel(twilio, paciente, "Entrega o lembrete por SMS", "SMS")
+
+SHOW_LEGEND()
+@enduml
