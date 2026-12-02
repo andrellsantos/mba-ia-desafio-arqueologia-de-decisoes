@@ -5,6 +5,7 @@
 - **Decisores:** Rafael Lima (CTO) e Helena Duarte (CEO), com Juliana Prado (desenvolvedora) e Marcos Teixeira na conversa do canal #arquitetura
 - **Relações:**
   - amends [ADR-004](ADR-004-lembretes-por-email-em-comando-agendado.md)
+  - amended by [ADR-015](ADR-015-whatsapp-como-canal-principal-com-fallback-sms.md)
 
 ## Contexto
 
