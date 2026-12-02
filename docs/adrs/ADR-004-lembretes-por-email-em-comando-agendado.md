@@ -36,7 +36,7 @@ O comando `lembretes:enviar` (`app/Console/Commands/EnviarLembretes.php`) é age
 
 - Com mais clínicas, a execução passou do intervalo do agendamento: na véspera do relato de 2020-02-11, às 18h, o comando levou 14 minutos, a execução seguinte começou antes de a anterior terminar e as duas pegaram os mesmos agendamentos, e pacientes receberam o lembrete duas ou três vezes (`contexto/slack/arquitetura.md`, `[2020-02-11 09:14]` a `[2020-02-11 09:16]`).
 - O envio síncrono abre uma conexão SMTP por e-mail, e o SMTP da VPS fica lento à tarde (`contexto/slack/arquitetura.md`, `[2020-02-11 09:22]`).
-- O envio saiu do comando e passou para uma fila com worker em fevereiro de 2020 (ADR-005). Em março de 2020, com faltas a 22% numa clínica parceira e o relato de que "paciente não lê e-mail", o e-mail passou a ser uma das implementações de canal, ao lado do SMS (ADR-006; `contexto/slack/arquitetura.md`, `[2020-03-10 10:02]` a `[2020-03-10 10:24]`).
+- O envio saiu do comando e passou para uma fila com worker em fevereiro de 2020 (ADR-005). Em março de 2020, com faltas a 22% numa clínica parceira e o relato de que "paciente não lê e-mail", ficar só no e-mail foi descartado e o SMS passou a ser o canal do lembrete (ADR-006; `contexto/slack/arquitetura.md`, `[2020-03-10 10:02]` a `[2020-03-10 10:15]`). Na mesma conversa, o e-mail virou uma das implementações da interface de canal, ao lado do SMS (ADR-007; `[2020-03-10 10:24]`).
 
 ## Evidências
 
